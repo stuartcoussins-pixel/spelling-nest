@@ -1,0 +1,249 @@
+{
+ "generated": "2026-12-14",
+ "notice": "Lifestyle images and clips are AI generated and show fictional people. They are not customers and not the owner's family. App screens are existing screenshots of the actual app.",
+ "higgsfield": {
+  "plan": "starter",
+  "credits_before": 250.5,
+  "credits_after": 200.76,
+  "credits_used_total": 49.74,
+  "credit_ceiling_approved": 200,
+  "note": "Per job costs were not returned; totals come from the account balance. Seedance 2.5 and 2.0 refused: they require the Plus plan, so video uses minimax_hailuo."
+ },
+ "assets": [
+  {
+   "id": "A01",
+   "purpose": "Hero still (desktop) and first frame of the hero film",
+   "files": [
+    "hero_desktop.avif",
+    "hero_desktop.webp",
+    "hero_desktop-1280.avif",
+    "hero_desktop-1280.webp"
+   ],
+   "origin": "Higgsfield",
+   "jobs": {
+    "generation": [
+     "8d03401b-9b4a-4e58-b12d-fd19c8bf4c62 (rejected: generated pseudo text)",
+     "9182c4fb-53d6-4f4c-b5ae-e6cc847b8128 (selected, then edited)"
+    ],
+    "edit": "bd7b6589-071f-4902-8f14-ff0e22531fbe"
+   },
+   "models": {
+    "generation": "soul_2, 16:9, 2k",
+    "edit": "seedream_5_5, 2k, reference 9182c4fb"
+   },
+   "review": "Both first outputs contained generated lettering on the left. Option b chosen for warmth and composition; edit removed lettering, a shirt logo and a non UK socket. Faces and hands checked at crop.",
+   "dimensions": "master 2720x1536",
+   "permission": "Generated for Spelling Nest; subject to Higgsfield terms",
+   "file_sizes_kb": {
+    "hero_desktop.avif": 43,
+    "hero_desktop.webp": 64,
+    "hero_desktop-1280.avif": 25,
+    "hero_desktop-1280.webp": 36
+   }
+  },
+  {
+   "id": "A02",
+   "purpose": "Hero still (mobile, 4:5)",
+   "files": [
+    "hero_mobile.avif",
+    "hero_mobile.webp",
+    "hero_mobile-600.avif",
+    "hero_mobile-600.webp"
+   ],
+   "origin": "Higgsfield",
+   "jobs": {
+    "generation": "2a87744e-1174-4f44-a856-5c2965de0f42"
+   },
+   "models": {
+    "generation": "gpt_image_2_6, high, 2k, reference bd7b6589"
+   },
+   "review": "Approved. Same people, clothing, tablet and room.",
+   "dimensions": "master 1792x2240",
+   "file_sizes_kb": {
+    "hero_mobile.avif": 40,
+    "hero_mobile.webp": 54,
+    "hero_mobile-600.avif": 23,
+    "hero_mobile-600.webp": 30
+   }
+  },
+  {
+   "id": "A03",
+   "purpose": "Story chapter 1 photograph",
+   "files": [
+    "story_school_list.avif",
+    "story_school_list.webp",
+    "story_school_list-800.avif",
+    "story_school_list-800.webp"
+   ],
+   "origin": "Higgsfield",
+   "jobs": {
+    "generation": "3c900921-5b13-4202-9369-7c94757f7409"
+   },
+   "models": {
+    "generation": "gpt_image_2_6, high, 2k, reference bd7b6589"
+   },
+   "review": "Approved. Paper blank, no legible text.",
+   "dimensions": "master 2048x1360",
+   "file_sizes_kb": {
+    "story_school_list.avif": 42,
+    "story_school_list.webp": 60,
+    "story_school_list-800.avif": 21,
+    "story_school_list-800.webp": 29
+   }
+  },
+  {
+   "id": "A04",
+   "purpose": "Story chapter 2 photograph",
+   "files": [
+    "story_practice.avif",
+    "story_practice.webp",
+    "story_practice-800.avif",
+    "story_practice-800.webp"
+   ],
+   "origin": "Higgsfield",
+   "jobs": {
+    "generation": "08bbdb10-2ac0-49f2-9a0b-cc85c0c06165"
+   },
+   "models": {
+    "generation": "gpt_image_2_6, high, 2k, reference bd7b6589"
+   },
+   "review": "Approved. Screen faces away.",
+   "dimensions": "master 2048x1360",
+   "file_sizes_kb": {
+    "story_practice.avif": 28,
+    "story_practice.webp": 39,
+    "story_practice-800.avif": 16,
+    "story_practice-800.webp": 21
+   }
+  },
+  {
+   "id": "A05",
+   "purpose": "Story chapter 3 photograph and closing section background",
+   "files": [
+    "story_shared_moment.avif",
+    "story_shared_moment.webp",
+    "story_shared_moment-800.avif",
+    "story_shared_moment-800.webp"
+   ],
+   "origin": "Higgsfield",
+   "jobs": {
+    "generation": "92c8dcf1-d770-427a-b926-a0ed51d9fda3"
+   },
+   "models": {
+    "generation": "gpt_image_2_6, high, 2k, reference bd7b6589"
+   },
+   "review": "Approved.",
+   "dimensions": "master 2048x1360",
+   "file_sizes_kb": {
+    "story_shared_moment.avif": 37,
+    "story_shared_moment.webp": 51,
+    "story_shared_moment-800.avif": 22,
+    "story_shared_moment-800.webp": 27
+   }
+  },
+  {
+   "id": "V01",
+   "purpose": "Silent hero film, desktop only",
+   "files": [
+    "hero_motion.mp4",
+    "hero_motion.webm"
+   ],
+   "origin": "Higgsfield",
+   "jobs": {
+    "generation": "1647473a-ea0d-41a8-9228-7e1ce7340243"
+   },
+   "models": {
+    "generation": "minimax_hailuo, 6 s, 1080, start image bd7b6589"
+   },
+   "review": "Approved. Identity, hands and tablet hold through the clip. Slow push in, so start and end differ: plays once, not looped. Trimmed to 5 s, 1280 wide.",
+   "duration_s": 5,
+   "file_sizes_kb": {
+    "hero_motion.mp4": 322,
+    "hero_motion.webm": 208
+   }
+  },
+  {
+   "id": "V02",
+   "purpose": "Story chapter 1 clip, desktop only",
+   "files": [
+    "story_school_list_motion.mp4"
+   ],
+   "origin": "Higgsfield",
+   "jobs": {
+    "generation": "4416a1d8-85e7-423e-9766-b818fbc9d0d4"
+   },
+   "models": {
+    "generation": "minimax_hailuo, 6 s, 1080, start image 3c900921"
+   },
+   "review": "Approved. Trimmed to 5 s.",
+   "duration_s": 5,
+   "file_sizes_kb": {
+    "story_school_list_motion.mp4": 200
+   }
+  },
+  {
+   "id": "V03",
+   "purpose": "Story chapter 2 clip",
+   "files": [],
+   "origin": "Higgsfield",
+   "jobs": {
+    "generation": "4d17350c-595a-4b89-989b-680c704ad73a"
+   },
+   "models": {
+    "generation": "minimax_hailuo, 6 s, 1080, start image 08bbdb10"
+   },
+   "review": "Rejected: the child's arm stretches unnaturally towards the tablet around 4 s. Chapter 2 uses the still.",
+   "file_sizes_kb": {}
+  },
+  {
+   "id": "V04",
+   "purpose": "Story chapter 3 clip, desktop only",
+   "files": [
+    "story_shared_moment_motion.mp4"
+   ],
+   "origin": "Higgsfield",
+   "jobs": {
+    "generation": "8a825955-1f31-4994-8aab-27fa3f74527d"
+   },
+   "models": {
+    "generation": "minimax_hailuo, 6 s, 1080, start image 92c8dcf1"
+   },
+   "review": "Approved. Trimmed to 5 s.",
+   "duration_s": 5,
+   "file_sizes_kb": {
+    "story_shared_moment_motion.mp4": 140
+   }
+  },
+  {
+   "id": "P01",
+   "purpose": "Product screen recording",
+   "files": [],
+   "origin": "not produced",
+   "review": "Deferred. The page uses the existing app screenshots in /assets/ instead.",
+   "file_sizes_kb": {}
+  },
+  {
+   "id": "F01",
+   "purpose": "Founder recording",
+   "files": [],
+   "origin": "not produced",
+   "review": "Deferred: needs a genuine recording from Stuart. The page uses his existing portrait /assets/stuart.webp.",
+   "file_sizes_kb": {}
+  }
+ ],
+ "fonts": [
+  {
+   "file": "assets/fonts/fraunces-latin.woff2",
+   "family": "Fraunces (variable)",
+   "licence": "SIL Open Font License 1.1",
+   "source": "Google Fonts"
+  },
+  {
+   "file": "assets/fonts/outfit-latin.woff2",
+   "family": "Outfit (variable)",
+   "licence": "SIL Open Font License 1.1",
+   "source": "Google Fonts"
+  }
+ ],
+ "masters": "Original PNG and MP4 masters are not in the repository. They remain in the Higgsfield library under the job ids above."
+}
