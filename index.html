@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Spelling Nest · weekly school spellings in ten minutes a day</title>
 <meta name="description" content="Turn the spelling list your child brings home into a ten minute daily game. Look, cover, write, check, the method schools use, for ages 5 to 11.">
-<meta name="theme-color" content="#F1F5F8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#061527" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FAF7F0">
 <link rel="canonical" href="https://spellingnest.co.uk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spelling Nest">
@@ -16,240 +15,260 @@
 <meta property="og:image" content="https://spellingnest.co.uk/assets/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><ellipse cx='60' cy='70' rx='40' ry='44' fill='%23022140'/><ellipse cx='60' cy='86' rx='25' ry='24' fill='%23F7B1BF'/><circle cx='43' cy='53' r='16' fill='%23fff'/><circle cx='77' cy='53' r='16' fill='%23fff'/><circle cx='45' cy='55' r='8' fill='%23022140'/><circle cx='75' cy='55' r='8' fill='%23022140'/><path d='M54 66h12l-6 9z' fill='%23F2B650'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" fetchpriority="high" href="/assets/home/hero_desktop.avif" type="image/avif" imagesrcset="/assets/home/hero_desktop-1280.avif 1280w, /assets/home/hero_desktop.avif 1920w" imagesizes="100vw" media="(min-width: 821px)">
+<link rel="preload" as="image" fetchpriority="high" href="/assets/home/hero_mobile.avif" type="image/avif" imagesrcset="/assets/home/hero_mobile-600.avif 600w, /assets/home/hero_mobile.avif 900w" imagesizes="100vw" media="(max-width: 820px)">
 <style>
+@font-face{font-family:"Fraunces";src:url("/assets/fonts/fraunces-latin.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Outfit";src:url("/assets/fonts/outfit-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 :root{
-  --navy:#022140; --pink:#F7B1BF; --pink-deep:#E98FA4; --gold:#E39A2A;
-  --ground:#F1F5F8; --surface:#FFFFFF; --surface-2:#E4ECF3;
-  --ink:#022140; --ink-soft:#4B6179; --line:#D3DEE8;
-  --good:#1D855A; --good-soft:#DCF2E6;
-  --band:#022140; --band-ink:#FFFFFF;
+  color-scheme:light;
+  --ink:#08283C; --ink-soft:#3F5566; --ivory:#FAF7F0; --paper:#FFFFFF; --sand:#F2EDE2;
+  --coral:#F4B1BA; --coral-deep:#B7475A; --sage:#DDE9DD; --sage-ink:#2E5A3B;
+  --navy:#022140; --gold:#F2B650; --line:#E3DCCD;
   --owl-body:#022140; --owl-wing:#0B3563;
-  --shadow:0 10px 30px rgba(2,33,64,.10);
-  --shadow-lg:0 24px 60px rgba(2,33,64,.16);
-  --radius:20px;
-  --maxw:1080px;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ground:#061527; --surface:#0C2139; --surface-2:#132E4B;
-    --ink:#EAF1F8; --ink-soft:#9FB3C8; --line:#1F3B5A;
-    --good:#63D59E; --good-soft:#103628; --gold:#F2B650;
-    --band:#0C2139; --band-ink:#EAF1F8;
-    --owl-body:#1D4A78; --owl-wing:#2A5E93;
-    --shadow:0 10px 30px rgba(0,0,0,.35);
-    --shadow-lg:0 24px 60px rgba(0,0,0,.45);
-  }
+  --maxw:1200px; --gutter:clamp(20px,5vw,56px);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Outfit","Segoe UI",system-ui,-apple-system,sans-serif;
+  --header-h:68px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{
-  margin:0;background:var(--ground);color:var(--ink);
-  font-family:Outfit,"Segoe UI",system-ui,-apple-system,sans-serif;
-  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-img{max-width:100%;height:auto;display:block}
-a{color:inherit}
-h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
-h1{font-size:clamp(2rem,5.2vw,3.1rem);font-weight:800}
-h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800}
-h3{font-size:1.15rem;font-weight:700}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:clamp(1rem,.96rem + .2vw,1.075rem);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:.18em}
 p{margin:0}
-.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:16px}
-.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-.lead{color:var(--ink-soft);font-size:clamp(1.02rem,2.2vw,1.2rem)}
-section{padding:clamp(48px,7vw,88px) 0}
-section[id]{scroll-margin-top:78px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--surface);padding:10px 14px;border-radius:10px;z-index:99}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.015em;font-optical-sizing:auto}
+h1{font-size:clamp(2.5rem,1.6rem + 4.2vw,5rem)}
+h2{font-size:clamp(2rem,1.4rem + 2.6vw,3.4rem)}
+h3{font-size:clamp(1.35rem,1.1rem + .9vw,1.8rem)}
+.wrap{width:100%;max-width:calc(var(--maxw) + 2 * var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px}
+.lead{font-size:clamp(1.08rem,1rem + .45vw,1.3rem);color:var(--ink-soft);max-width:56ch}
+.small{font-size:.92rem}
+section{padding:clamp(72px,10vw,140px) 0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper);padding:10px 14px;border-radius:10px;z-index:99}
 .skip:focus{left:12px;top:12px}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--pink-deep);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:3px solid var(--coral-deep);outline-offset:3px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid transparent;text-decoration:none;font:600 1rem/1.2 var(--sans);cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .15s ease}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:#0f3a55}
+.btn-coral{background:var(--coral);color:var(--ink)}
+.btn-coral:hover{background:#F7C3CA}
+.btn-line{background:transparent;color:var(--ink);border-color:currentColor}
+.btn-line:hover{background:rgba(8,40,60,.06)}
+.btn-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.85)}
+.btn-light:hover{background:rgba(255,255,255,.12)}
+.btn svg{width:18px;height:18px;flex:0 0 auto}
 
 /* header */
-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:14px;height:66px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem;text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
-.brand svg{width:34px;height:34px;flex:0 0 auto}
-nav.links{margin-left:auto;display:none;gap:22px;align-items:center}
-@media(min-width:880px){nav.links{display:flex}}
-nav.links a{text-decoration:none;font-weight:600;color:var(--ink-soft);font-size:.96rem}
-nav.links a:hover{color:var(--ink)}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:13px 22px;border-radius:14px;border:0;text-decoration:none;
-  font-weight:700;font-size:1rem;cursor:pointer;
-  background:var(--navy);color:#fff;box-shadow:0 4px 0 var(--pink);
-  transition:transform .12s ease, box-shadow .12s ease;
+.site-header{position:sticky;top:0;z-index:60;background:rgba(250,247,240,.94);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:var(--header-h)}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.12rem/1 var(--sans);text-decoration:none;letter-spacing:-.02em;white-space:nowrap}
+.brand svg{width:36px;height:36px;flex:0 0 auto}
+.primary-nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+.primary-nav a{text-decoration:none;font-weight:500;color:var(--ink)}
+.primary-nav a:hover{text-decoration:underline}
+.header-actions{display:flex;align-items:center;gap:14px}
+.header-actions .login{font-weight:600;text-decoration:none}
+.header-actions .login:hover{text-decoration:underline}
+.header-actions .btn{min-height:42px;padding:9px 18px;font-size:.95rem}
+.menu-toggle{display:none;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 .95rem var(--sans);cursor:pointer}
+.menu-toggle svg{width:18px;height:18px}
+@media (max-width:1000px){
+  .menu-toggle{display:inline-flex;margin-left:auto}
+  .primary-nav{display:none;position:absolute;left:0;right:0;top:var(--header-h);flex-direction:column;align-items:stretch;gap:0;background:var(--ivory);border-bottom:1px solid var(--line);padding:8px var(--gutter) 20px;box-shadow:0 18px 30px rgba(8,40,60,.08)}
+  .primary-nav.open{display:flex}
+  .primary-nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.08rem}
+  .header-actions .login{display:none}
 }
-.btn:hover{transform:translateY(-1px);box-shadow:0 6px 0 var(--pink)}
-.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--pink)}
-.btn.pink{background:var(--pink);color:var(--navy);box-shadow:0 4px 0 var(--pink-deep)}
-.btn.pink:hover{box-shadow:0 6px 0 var(--pink-deep)}
-.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
-.btn.ghost:hover{border-color:var(--ink-soft);transform:none}
-.btn.small{padding:10px 16px;font-size:.94rem}
-header .btn{margin-left:auto;white-space:nowrap}
-@media(min-width:880px){header .btn{margin-left:0}}
-@media(max-width:430px){
-  .bar{gap:8px}
-  .brand{font-size:.98rem;gap:8px}
-  .brand svg{width:29px;height:29px}
-  header .btn{padding:9px 13px;font-size:.88rem}
+@media (max-width:520px){
+  .header-actions .btn{display:none}
+  .brand{font-size:1.02rem}
 }
+.primary-nav .mobile-only{display:none}
+@media (max-width:1000px){.primary-nav .mobile-only{display:block}}
 
 /* hero */
-.hero{position:relative;padding-top:clamp(36px,6vw,64px);overflow:hidden}
-.hero::before{
-  content:"";position:absolute;inset:-30% -20% auto -20%;height:70vh;z-index:-1;
-  background:radial-gradient(60% 60% at 25% 30%,rgba(247,177,191,.34),transparent 70%),
-             radial-gradient(50% 50% at 85% 10%,rgba(2,33,64,.10),transparent 70%);
+.hero{position:relative;padding:0;background:var(--ink);color:#fff;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero-media img,.hero-media video{width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.hero-media video{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.hero-media video.ready{opacity:1}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,40,60,.94) 0%,rgba(8,40,60,.88) 34%,rgba(8,40,60,.55) 50%,rgba(8,40,60,0) 72%)}
+@media (max-width:1240px){.hero-media::after{background:linear-gradient(90deg,rgba(8,40,60,.95) 0%,rgba(8,40,60,.9) 48%,rgba(8,40,60,.62) 66%,rgba(8,40,60,.2) 100%)}}
+.hero-inner{min-height:min(88vh,860px);display:flex;align-items:center;padding-block:clamp(64px,9vw,120px)}
+.hero-copy{max-width:540px}
+.hero .eyebrow{color:rgba(255,255,255,.86)}
+.hero h1{margin-bottom:22px}
+.hero .lead{color:rgba(255,255,255,.92);max-width:32ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.terms{margin-top:20px;font-size:.95rem;color:rgba(255,255,255,.9);max-width:46ch}
+.terms a{color:#fff}
+.motion-toggle{position:absolute;right:var(--gutter);bottom:20px;z-index:2;display:none;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(8,40,60,.55);color:#fff;font:600 .88rem var(--sans);cursor:pointer}
+.motion-toggle.show{display:inline-flex}
+.motion-toggle svg{width:16px;height:16px}
+@media (max-width:820px){
+  .hero{background:var(--ivory);color:var(--ink)}
+  .hero-media{position:relative;inset:auto;z-index:auto}
+  .hero-media::after{display:none}
+  .hero-media img{height:auto;aspect-ratio:4/5;object-position:50% 45%;max-height:min(44vh,480px)}
+  .hero-inner{min-height:0;padding-block:28px 56px}
+  .hero .eyebrow{color:var(--ink-soft)}
+  .hero .lead{color:var(--ink-soft)}
+  .terms{color:var(--ink-soft)}
+  .terms a{color:var(--ink)}
+  .hero .btn-light{color:var(--ink);border-color:var(--ink)}
+  .motion-toggle{display:none!important}
 }
-.hero-grid{display:grid;gap:clamp(28px,5vw,56px);align-items:center}
-@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}}
-.hero h1{margin-bottom:16px}
-.hero .lead{max-width:34ch}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.reassure{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:.92rem;color:var(--ink-soft);font-weight:600}
-.reassure span{display:flex;align-items:center;gap:7px}
-.reassure svg{width:17px;height:17px;flex:0 0 auto;color:var(--good)}
 
-/* phone frame */
-.phone{
-  position:relative;width:min(300px,78vw);margin-inline:auto;
-  border-radius:38px;padding:11px;background:linear-gradient(160deg,#0a2a49,#022140);
-  box-shadow:var(--shadow-lg);
+/* story chapters */
+.section-head{max-width:760px;margin-bottom:clamp(48px,7vw,96px)}
+.section-head.center{margin-inline:auto;text-align:center}
+.section-head.center .lead{margin-inline:auto}
+.section-head h2{margin-bottom:18px}
+.chapter{display:grid;gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(72px,10vw,140px)}
+.chapter:last-child{margin-bottom:0}
+@media (min-width:900px){
+  .chapter{grid-template-columns:1.15fr .85fr}
+  .chapter.flip .chapter-visual{order:2}
 }
-.phone::after{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:76px;height:6px;border-radius:99px;background:rgba(255,255,255,.22)}
-.phone img{border-radius:28px;width:100%}
-.phone.sm{width:min(214px,58vw);border-radius:32px;padding:9px}
-.phone.sm img{border-radius:24px}
-.phone.tilt{transform:rotate(-1.6deg)}
+.chapter-visual{position:relative;padding-bottom:clamp(40px,8vw,90px)}
+.chapter-visual .photo{border-radius:20px;overflow:hidden;background:var(--sand)}
+.chapter-visual .photo img,.chapter-visual .photo video{width:100%;aspect-ratio:3/2;object-fit:cover}
+.chapter-visual .screen{position:absolute;right:clamp(8px,4vw,40px);bottom:0;width:clamp(120px,24%,190px);border-radius:24px;padding:7px;background:var(--navy);box-shadow:0 22px 50px rgba(8,40,60,.28)}
+.chapter.flip .chapter-visual .screen{right:auto;left:clamp(8px,4vw,40px)}
+.chapter-visual .screen img{border-radius:18px;width:100%}
+.chapter-num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--coral);color:var(--ink);font:700 1.05rem var(--sans);margin-bottom:18px}
+.chapter h3{margin-bottom:14px}
+.chapter p{color:var(--ink-soft);max-width:46ch}
+.chapter ul{margin:18px 0 0;padding-left:20px;color:var(--ink-soft)}
+.chapter li{margin:6px 0}
 
-/* cards */
-.grid{display:grid;gap:18px}
-.g3{grid-template-columns:1fr}
-@media(min-width:760px){.g3{grid-template-columns:repeat(3,1fr)}}
-.g2{grid-template-columns:1fr}
-@media(min-width:760px){.g2{grid-template-columns:repeat(2,1fr)}}
-.card{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  padding:24px;box-shadow:var(--shadow);
-}
-.card h3{margin-bottom:8px}
-.card p{color:var(--ink-soft);font-size:.99rem}
-.icon{
-  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
-  background:var(--good-soft);color:var(--good);margin-bottom:14px;
-}
-.icon svg{width:24px;height:24px}
-.icon.pinkish{background:rgba(247,177,191,.32);color:var(--pink-deep)}
-.icon.goldish{background:rgba(227,154,42,.18);color:var(--gold)}
-.icon.navyish{background:var(--surface-2);color:var(--ink)}
+.chapter-visual .photo{position:relative}
+.chapter-visual .photo video{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .6s ease}
+.chapter-visual .photo video.ready{opacity:1}
+/* activities */
+.ways{background:var(--sand)}
+.ways-grid{display:grid;gap:clamp(20px,3vw,32px);grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+@media (max-width:560px){.ways-grid{grid-template-columns:1fr 1fr;gap:28px 16px}.way h3{font-size:1.1rem}.way p{font-size:.92rem}}
+.way img{width:100%;max-width:200px;border-radius:22px;border:6px solid var(--navy);margin-bottom:18px}
+.way h3{font-size:1.3rem;margin-bottom:8px}
+.way p{color:var(--ink-soft);font-size:.98rem}
+.more-link{margin-top:40px;font-weight:600}
 
-.head{max-width:56ch;margin-bottom:clamp(28px,4vw,44px)}
-.head .eyebrow{margin-bottom:10px}
-.head p{margin-top:12px}
-.center{margin-inline:auto;text-align:center}
+/* demo */
+.demo{background:var(--ink);color:#fff}
+.demo .eyebrow,.demo .lead{color:rgba(255,255,255,.86)}
+.demo-grid{display:grid;gap:clamp(32px,5vw,72px);align-items:center}
+@media (min-width:900px){.demo-grid{grid-template-columns:.9fr 1.1fr}}
+.demo-card{background:var(--ivory);color:var(--ink);border-radius:24px;padding:clamp(22px,4vw,40px)}
+.demo-card .demo-label{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--sage);color:var(--sage-ink);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.demo-instruction{font-weight:600;margin-bottom:18px}
+.demo-tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.demo-tools .btn{min-height:44px;padding:8px 18px;font-size:.95rem}
+.demo-word{min-height:2.4em;font:600 clamp(1.8rem,1.4rem + 2vw,2.6rem)/1.2 var(--sans);letter-spacing:.08em;margin-bottom:12px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;min-height:60px}
+.slot{width:52px;height:60px;border-radius:12px;border:2px dashed #9AA8B2;background:var(--paper);font:700 1.6rem var(--sans);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.slot.filled{border-style:solid;border-color:var(--ink)}
+.slot:disabled{cursor:default}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.tile{width:56px;height:60px;border-radius:12px;border:0;background:var(--ink);color:#fff;font:700 1.6rem var(--sans);cursor:pointer;box-shadow:0 4px 0 var(--coral)}
+.tile:hover{background:#0f3a55}
+.tile[aria-disabled="true"]{visibility:hidden}
+.demo-actions{display:flex;flex-wrap:wrap;gap:10px}
+.feedback{margin-top:20px;min-height:1.6em;font-weight:600;display:flex;gap:10px;align-items:flex-start}
+.feedback svg{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
+.feedback.good{color:var(--sage-ink)}
+.feedback.try{color:#8A2F40}
+.demo-note{margin-top:18px;font-size:.9rem;color:var(--ink-soft)}
+@media (max-width:480px){.slots,.tiles{gap:6px}.slot{width:40px;height:50px;font-size:1.3rem}.tile{width:40px;height:50px;font-size:1.3rem}}
 
-/* steps */
-.step{display:grid;gap:22px;align-items:center;padding:clamp(22px,3vw,34px) 0}
-@media(min-width:840px){
-  .step{grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px)}
-  .step:nth-child(odd) .step-media{order:-1}
-}
-.num{
-  display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;
-  background:var(--navy);color:#fff;font-weight:800;margin-bottom:14px;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .num{background:var(--pink);color:var(--navy)}}
-.step p{color:var(--ink-soft);margin-top:10px}
-.step ul{margin:14px 0 0;padding-left:20px;color:var(--ink-soft)}
-.step li{margin:6px 0}
+/* founder */
+.founder-grid{display:grid;gap:clamp(32px,6vw,88px);align-items:center}
+@media (min-width:900px){.founder-grid{grid-template-columns:.8fr 1.2fr}}
+.founder-photo{border-radius:24px;overflow:hidden;background:var(--sand);max-width:440px}
+.founder-photo img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.founder-copy p{font-size:clamp(1.05rem,1rem + .3vw,1.2rem);color:var(--ink-soft);max-width:58ch;margin-top:18px}
+.founder-copy p:first-of-type{margin-top:22px}
+.founder-sign{margin-top:26px;font-weight:600;color:var(--ink)}
+.founder-links{margin-top:14px;font-size:.95rem}
 
-/* activity grid */
-.act{display:grid;gap:20px}
-@media(min-width:540px){.act{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.act{grid-template-columns:repeat(4,1fr)}}
-.act .card{padding:20px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
-.act .phone{width:100%;max-width:190px}
-.act h3{font-size:1.05rem}
-.act p{font-size:.93rem}
+/* trust */
+.trust{background:var(--sand)}
+.trust-grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.trust-item h3{font-family:var(--sans);font-size:1.12rem;font-weight:700;letter-spacing:0;margin-bottom:8px}
+.trust-item p{color:var(--ink-soft);font-size:.98rem}
+.trust-item svg{width:30px;height:30px;color:var(--sage-ink);margin-bottom:12px}
+.collect{display:grid;gap:28px;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+@media (min-width:820px){.collect{grid-template-columns:1fr 1fr}}
+.collect h3{font-family:var(--sans);font-size:1.12rem;font-weight:700;letter-spacing:0;margin-bottom:8px}
+.collect p{color:var(--ink-soft)}
 
-/* band */
-.band{background:var(--band);color:var(--band-ink)}
-.band .eyebrow,.band .lead,.band p{color:rgba(255,255,255,.76)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .band .eyebrow,:root:not([data-theme="light"]) .band .lead,:root:not([data-theme="light"]) .band p{color:var(--ink-soft)}}
-.band .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);box-shadow:none;color:#fff}
-.band .card p{color:rgba(255,255,255,.76)}
-.band .card h3{color:#fff}
-.showcase{display:grid;gap:30px;align-items:center}
-@media(min-width:880px){.showcase{grid-template-columns:.9fr 1.1fr}}
-.pair{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+/* quotes */
+.quotes-grid{display:grid;gap:clamp(24px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.quote{margin:0;padding-top:22px;border-top:3px solid var(--coral)}
+.quote blockquote{margin:0}
+.quote blockquote p{font-size:1.05rem}
+.quote figcaption{margin-top:14px;font-size:.92rem;color:var(--ink-soft);font-weight:600}
 
-/* safety */
-.pills{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
-@media(min-width:820px){.pills{grid-template-columns:repeat(4,1fr)}}
-.pill{
-  background:var(--surface);border:1px solid var(--line);border-radius:16px;
-  padding:20px 16px;text-align:center;box-shadow:var(--shadow);
-}
-.pill svg{width:30px;height:30px;margin-inline:auto;color:var(--good)}
-.pill b{display:block;margin-top:10px;font-size:1rem}
-.pill span{display:block;margin-top:4px;color:var(--ink-soft);font-size:.88rem}
+/* pricing */
+.pricing{background:var(--sage)}
+.plans{display:grid;gap:22px;max-width:820px;margin:0 auto}
+@media (min-width:700px){.plans{grid-template-columns:1fr 1fr}}
+.plan{background:var(--paper);border-radius:24px;padding:clamp(24px,3vw,36px);border:2px solid transparent}
+.plan.featured{border-color:var(--ink)}
+.plan-flag{display:inline-block;margin-bottom:10px;padding:4px 12px;border-radius:999px;background:var(--coral);color:var(--ink);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.plan h3{font-family:var(--sans);font-size:1.15rem;font-weight:700;letter-spacing:0;margin-bottom:10px}
+.amount{font:600 3rem/1 var(--serif)}
+.amount span{font:500 1rem var(--sans);color:var(--ink-soft)}
+.plan p.small{color:var(--ink-soft);margin-top:12px}
+.saving{display:inline-block;margin-top:10px;font-weight:700;color:var(--sage-ink)}
+.price-terms{max-width:760px;margin:36px auto 0;text-align:center;color:var(--ink-soft)}
+.price-terms strong{color:var(--ink)}
+.pricing .cta-row{justify-content:center}
 
 /* faq */
-.faq{max-width:780px;margin-inline:auto}
-details{
-  background:var(--surface);border:1px solid var(--line);border-radius:16px;
-  padding:0 20px;margin-bottom:12px;box-shadow:var(--shadow);
-}
-summary{
-  list-style:none;cursor:pointer;font-weight:700;padding:18px 34px 18px 0;position:relative;
-}
-summary::-webkit-details-marker{display:none}
-summary::after{
-  content:"";position:absolute;right:4px;top:50%;width:11px;height:11px;
-  border-right:2.5px solid var(--ink-soft);border-bottom:2.5px solid var(--ink-soft);
-  transform:translateY(-70%) rotate(45deg);transition:transform .18s ease;
-}
-details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
-details p{padding:0 0 20px;color:var(--ink-soft)}
-details p + p{padding-top:0;margin-top:-8px}
+.faq{max-width:820px;margin-inline:auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;font-weight:600;font-size:1.08rem;padding:22px 40px 22px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .18s ease}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 0 18px;color:var(--ink-soft);max-width:68ch}
+.faq-more{text-align:center;margin-top:36px;font-weight:600}
 
 /* final */
-.final{text-align:center}
-.final h2{max-width:20ch;margin-inline:auto}
-.final .lead{max-width:48ch;margin:16px auto 0}
+.final{position:relative;color:#fff;background:var(--ink);isolation:isolate;overflow:hidden}
+.final-media{position:absolute;inset:0;z-index:-1}
+.final-media img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.final-media::after{content:"";position:absolute;inset:0;background:rgba(8,40,60,.74)}
+.final .wrap{text-align:center}
+.final h2{max-width:18ch;margin:0 auto}
+.final .lead{color:rgba(255,255,255,.9);margin:20px auto 0}
 .final .cta-row{justify-content:center}
-.final .reassure{justify-content:center}
+.final .terms{margin-inline:auto}
 
 /* footer */
-footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--ink-soft);font-size:.94rem}
-.foot{display:grid;gap:26px}
-@media(min-width:760px){.foot{grid-template-columns:1.4fr 1fr 1fr}}
-.foot h4{margin:0 0 12px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+footer{padding:64px 0 48px;color:var(--ink-soft);font-size:.95rem;background:var(--ivory)}
+.foot{display:grid;gap:32px}
+@media (min-width:780px){.foot{grid-template-columns:1.4fr 1fr 1fr}}
+.foot .foot-h{margin:0 0 12px;line-height:1.4;font:700 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .foot ul{list-style:none;margin:0;padding:0}
 .foot li{margin:8px 0}
 .foot a{text-decoration:none}
 .foot a:hover{color:var(--ink);text-decoration:underline}
-.legal{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font-size:.88rem}
-.hand{font-family:Andika,Outfit,sans-serif}
-.goldrule{height:7px;width:140px;background:var(--gold);border-radius:99px;margin:0 auto 18px}
-.plans{display:grid;gap:18px;max-width:720px;margin:0 auto}
-@media(min-width:680px){.plans{grid-template-columns:1fr 1fr}}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;box-shadow:var(--shadow);text-align:left}
-.plan h3{font-size:1.1rem;margin-bottom:8px}
-.plan p.small{color:var(--ink-soft);font-size:.96rem;margin-top:8px}
-.amount{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1}
-.amount span{font-size:1rem;font-weight:600;color:var(--ink-soft);letter-spacing:0}
-.plan.featured{border:2px solid var(--primary);background:linear-gradient(0deg,rgba(247,177,191,.10),rgba(247,177,191,.10)),var(--surface)}
-.plan-flag{display:inline-block;margin:0 0 8px;padding:5px 12px;border-radius:999px;background:var(--primary);color:var(--primary-ink);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-@media(max-width:680px){nav.links a,footer ul a{display:inline-block;padding:11px 0}}
-.saving{display:inline-block;margin-top:12px;font-size:1.5rem;font-weight:800;color:var(--good);letter-spacing:-.02em}
+@media (max-width:700px){.foot ul a{display:inline-block;padding:8px 0}}
+.legal{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:.88rem}
+.legal p+p{margin-top:6px}
 </style>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -281,14 +300,6 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--ink-soft
     },
     {
       "@type": "Question",
-      "name": "How do this week's words get in?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A grown up types or pastes them into the Grown ups area. The list is cleaned up automatically, so you can paste straight from a message or a photo caption without tidying it first."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Does it follow the national curriculum?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -305,42 +316,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--ink-soft
     },
     {
       "@type": "Question",
-      "name": "Does my child need to type?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Every answer is given by tapping letter tiles. Spelling Nest never opens a keyboard for an answer, so spelling is tested rather than typing."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens when my child gets stuck?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "On a Listen and spell question, Kit the owl steps in without being asked: first a slow replay with each letter group lighting up, then the first letter, then the number of letters and where the tricky part sits. Words that were helped still count for XP, but not towards mastery."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does it work offline?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Spelling Nest needs an internet connection so that progress is saved to your account and is there on every device your family uses."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I sign in?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "With your email address. We send you a link that signs you in, so there is no password to remember or reset. Your child never needs an email address of their own."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "What does it cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Fourteen days free, then £3 a month or £20 for the year, which saves you £16. That covers every child in your family, not one child each. Your card details are taken when you start, and nothing is charged for fourteen days. We email you before the first payment is due. Cancel at any point in those fourteen days and you pay nothing. If you cancel later, practice carries on to the end of the period you have paid for. After that your word lists and progress stay exactly where they are and the lessons stop. Nothing is ever deleted."
+        "text": "Fourteen days free, then £3 a month or £20 for the year, which saves you £16. That covers every child in your family, not one child each. If you cancel after the trial, practice carries on to the end of the period you have paid for. After that your word lists and progress stay exactly where they are and the lessons stop. Nothing is ever deleted."
       }
     },
     {
@@ -524,7 +503,7 @@ try{
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header>
+<header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/">
       <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -540,181 +519,298 @@ try{
       </svg>
       Spelling Nest
     </a>
-    <nav class="links" aria-label="Main">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main">
       <a href="#how">How it works</a>
-      <a href="#practice">Ways to practise</a>
-      <a href="/look-cover-write-check/">The method</a>
-      <a href="#price">What it costs</a>
-      <a href="#grownups">For grown ups</a>
+      <a href="#story">Our story</a>
+      <a href="#price">Pricing</a>
       <a href="/faq/">Questions</a>
-      <a href="/about/">About</a>
     </nav>
-    <a class="btn small" href="/app">Open the app</a>
+    <div class="header-actions">
+      <a class="login" href="/app">Log in</a>
+      <a class="btn btn-primary" href="/app" data-cta="header">Start your free trial</a>
+    </div>
   </div>
 </header>
 
 <main id="main">
 
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
+<!-- OPENING SCENE. Text, prices and buttons are HTML; the photograph and optional film carry no text. -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-media" id="hero-media" data-film="/assets/home/hero_motion.mp4" data-film-webm="/assets/home/hero_motion.webm">
+    <picture>
+      <source media="(max-width: 820px)" type="image/avif" srcset="/assets/home/hero_mobile-600.avif 600w, /assets/home/hero_mobile.avif 900w" sizes="100vw" width="900" height="1125">
+      <source media="(max-width: 820px)" type="image/webp" srcset="/assets/home/hero_mobile-600.webp 600w, /assets/home/hero_mobile.webp 900w" sizes="100vw" width="900" height="1125">
+      <source type="image/avif" srcset="/assets/home/hero_desktop-1280.avif 1280w, /assets/home/hero_desktop.avif 1920w" sizes="100vw">
+      <source type="image/webp" srcset="/assets/home/hero_desktop-1280.webp 1280w, /assets/home/hero_desktop.webp 1920w" sizes="100vw">
+      <img src="/assets/home/hero_desktop.webp" width="1920" height="1084" alt="A parent and a young child sitting together at a kitchen table, looking at a tablet." fetchpriority="high">
+    </picture>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
       <p class="eyebrow">For parents of children aged 5 to 11</p>
-      <h1>This week's spellings, practised in ten minutes a day.</h1>
-      <p class="lead">Type in the list that came home from school. Spelling Nest turns it into a short game your child plays on any phone, tablet or laptop, and tells you what has actually stuck.</p>
+      <h1 id="hero-title">Little moments. Growing confidence.</h1>
+      <p class="lead">Turn this week's school spellings into a short daily practice routine.</p>
       <div class="cta-row">
-        <a class="btn pink" href="/app">Open Spelling Nest</a>
-        <a class="btn ghost" href="#how">See how it works</a>
+        <a class="btn btn-coral" href="/app" data-cta="hero">Start your free trial</a>
+        <a class="btn btn-light" href="#try">See it in action</a>
       </div>
-      <p class="small" style="margin:14px 0 0;max-width:46ch">Fourteen days free. Your card is taken at sign up, and if you cancel before day 14 you pay nothing at all.</p>
-      <div class="reassure">
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-          14 day free trial
-        </span>
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-          Alongside the exercise book, not instead of it
-        </span>
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-          No adverts
-        </span>
-      </div>
-    </div>
-    <div class="phone tilt">
-      <img src="assets/play.webp" width="560" height="1211" alt="The Spelling Nest home screen, showing Kit the owl greeting Maya, this week's ten words with mastery dots, and a Start lesson button." fetchpriority="high">
+      <p class="terms">14 days free. Your card is taken at sign up, and if you cancel before day 14 you pay nothing. Then £3 a month or £20 a year for the whole family, cancel any time. <a href="#price">Pricing details</a>.</p>
     </div>
   </div>
+  <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    <span>Pause film</span>
+  </button>
 </section>
 
-<!-- WHY IT WORKS -->
-<section id="why">
+<!-- A WEEK WITH SPELLING NEST -->
+<section id="how" aria-labelledby="how-title">
   <div class="wrap">
-    <div class="head center">
-      <p class="eyebrow">Why it works</p>
-      <h2>Not a spelling test. A week of small, useful practice.</h2>
-      <p class="lead">Spelling Nest takes the spelling list your child brings home from school and turns it into a short daily game, for primary school children aged 5 to 11. Most spelling lists get a quick read on Sunday evening and a test on Friday. Spelling Nest spreads the same list across the week and keeps score of the only thing that matters: which words your child can now spell without help. You can see where your child is up to without sitting beside them, so by Thursday you know whether Friday is going to go well.</p>
-    </div>
-    <div class="grid g3">
-      <div class="card">
-        <div class="icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
-        </div>
-        <h3>Spelling from sound, not copying</h3>
-        <p>Copying a word off the page is easy to do and easy to forget. In Spelling Nest your child hears the word and builds it from letter tiles, which is much closer to what a test asks of them.</p>
-      </div>
-      <div class="card">
-        <div class="icon pinkish">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg>
-        </div>
-        <h3>Mastered means mastered</h3>
-        <p>A word only counts as mastered once it has been spelled from sound, first time, with no clues, on three different days. One lucky guess does not clear it off the list.</p>
-      </div>
-      <div class="card">
-        <div class="icon goldish">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-        </div>
-        <h3>Help arrives before the tears do</h3>
-        <p>If your child is stuck, Kit the owl replays the word slowly with each letter group lighting up, then offers the first letter, then the number of letters and the tricky part. Nobody sits there defeated.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section id="how" style="background:var(--surface-2)">
-  <div class="wrap">
-    <div class="head center">
-      <p class="eyebrow">How it works</p>
-      <h2>Three steps, once a week.</h2>
+    <div class="section-head">
+      <p class="eyebrow">A week with Spelling Nest</p>
+      <h2 id="how-title">From the school bag to a small victory.</h2>
+      <p class="lead">Spelling Nest takes the list your child brings home and spreads it across the week as short practice sessions, so by Thursday you know which words are safe and which need another look.</p>
     </div>
 
-    <div class="step">
+    <article class="chapter">
+      <div class="chapter-visual">
+        <div class="photo" data-clip="/assets/home/story_school_list_motion.mp4">
+          <picture>
+            <source type="image/avif" srcset="/assets/home/story_school_list-800.avif 800w, /assets/home/story_school_list.avif 1200w" sizes="(min-width:900px) 640px, 100vw">
+            <source type="image/webp" srcset="/assets/home/story_school_list-800.webp 800w, /assets/home/story_school_list.webp 1200w" sizes="(min-width:900px) 640px, 100vw">
+            <img src="/assets/home/story_school_list.webp" width="1200" height="797" alt="" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="screen"><img src="/assets/grownups.webp" width="560" height="1211" alt="The Grown ups area in the app, showing this week's words added as removable chips, a day of the test field, and saved lists." loading="lazy" decoding="async"></div>
+      </div>
       <div>
-        <span class="num">1</span>
-        <h3>A grown up adds the week's words</h3>
+        <span class="chapter-num" aria-hidden="true">1</span>
+        <h3>Add their school words.</h3>
         <p>Type or paste the list that came home from school. Spelling Nest tidies it up, drops duplicates and shows each word as a chip you can remove. Add the day of the test and your child sees a friendly countdown.</p>
         <ul>
           <li>Any list works, because it is your school's list</li>
-          <li>Saved lists can be reused, edited or deleted</li>
           <li>One account can hold several children, each with their own words and progress</li>
         </ul>
       </div>
-      <div class="step-media"><div class="phone sm"><img src="assets/grownups.webp" width="560" height="1211" alt="The Grown ups area showing this week's words added as removable chips, a day of the test field, and saved lists." loading="lazy"></div></div>
-    </div>
+    </article>
 
-    <div class="step">
+    <article class="chapter flip">
+      <div class="chapter-visual">
+        <div class="photo">
+          <picture>
+            <source type="image/avif" srcset="/assets/home/story_practice-800.avif 800w, /assets/home/story_practice.avif 1200w" sizes="(min-width:900px) 640px, 100vw">
+            <source type="image/webp" srcset="/assets/home/story_practice-800.webp 800w, /assets/home/story_practice.webp 1200w" sizes="(min-width:900px) 640px, 100vw">
+            <img src="/assets/home/story_practice.webp" width="1200" height="797" alt="" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="screen"><img src="/assets/listen.webp" width="560" height="1211" alt="A Listen and spell question in the app, with the word being built from letter tiles and Hear it and Slowly buttons underneath." loading="lazy" decoding="async"></div>
+      </div>
       <div>
-        <span class="num">2</span>
-        <h3>Your child plays a short lesson</h3>
-        <p>A lesson is six to twelve questions and usually takes under ten minutes. Every word comes up at least once, and the words that are not yet safe come up more often. Answers are always given by tapping letter tiles, so there is no keyboard to fight with.</p>
+        <span class="chapter-num" aria-hidden="true">2</span>
+        <h3>Make time for practice.</h3>
+        <p>A lesson is six to twelve questions and usually takes under ten minutes. Every word comes up at least once, and the words that are not yet safe come up more often. Answers are given by tapping letter tiles, so there is no keyboard to fight with.</p>
         <ul>
-          <li>Five hearts a lesson, and a missed word returns later as a gentler question</li>
           <li>Hear it and Slowly buttons on every question</li>
-          <li>XP, day streaks and ten badges to collect</li>
+          <li>If your child is stuck, Kit the owl offers a clue before frustration sets in</li>
         </ul>
       </div>
-      <div class="step-media"><div class="phone sm"><img src="assets/listen.webp" width="560" height="1211" alt="A Listen and spell question, with the word being built from letter tiles and Hear it and Slowly buttons underneath." loading="lazy"></div></div>
-    </div>
+    </article>
 
-    <div class="step">
+    <article class="chapter">
+      <div class="chapter-visual">
+        <div class="photo" data-clip="/assets/home/story_shared_moment_motion.mp4">
+          <picture>
+            <source type="image/avif" srcset="/assets/home/story_shared_moment-800.avif 800w, /assets/home/story_shared_moment.avif 1200w" sizes="(min-width:900px) 640px, 100vw">
+            <source type="image/webp" srcset="/assets/home/story_shared_moment-800.webp 800w, /assets/home/story_shared_moment.webp 1200w" sizes="(min-width:900px) 640px, 100vw">
+            <img src="/assets/home/story_shared_moment.webp" width="1200" height="797" alt="" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="screen"><img src="/assets/scorecard.webp" width="560" height="1211" alt="The end of lesson scorecard in the app, showing how many words were right first time, XP earned, lesson time and a day streak." loading="lazy" decoding="async"></div>
+      </div>
       <div>
-        <span class="num">3</span>
-        <h3>You see what has stuck</h3>
-        <p>Every lesson ends with a scorecard: how many words were right first time, which ones need more work, and any words newly mastered. Progress keeps the week's streak, total XP and a word by word view, so Thursday evening is an informed conversation rather than a guess.</p>
+        <span class="chapter-num" aria-hidden="true">3</span>
+        <h3>See what is sticking.</h3>
+        <p>Every lesson ends with a scorecard: how many words were right first time, which ones need more work, and any words newly mastered. A word only counts as mastered once it has been spelled from sound, first time, with no clues, on three different days.</p>
         <ul>
           <li>Practise the tricky words in one tap</li>
-          <li>Recent lessons kept with stars and scores</li>
           <li>Separate progress for each child</li>
         </ul>
       </div>
-      <div class="step-media"><div class="phone sm"><img src="assets/scorecard.webp" width="560" height="1211" alt="The end of lesson scorecard showing three stars, ten out of ten words right first time, XP earned, lesson time and a five day streak." loading="lazy"></div></div>
-    </div>
+    </article>
   </div>
 </section>
 
 <!-- WAYS TO PRACTISE -->
-<section id="practice">
+<section class="ways" id="practice" aria-labelledby="ways-title">
   <div class="wrap">
-    <div class="head center">
+    <div class="section-head">
       <p class="eyebrow">Ways to practise</p>
-      <h2>Four ways to meet the same word.</h2>
-      <p class="lead">Spelling Nest asks four kinds of question: unjumble, missing letters, look, cover, write, check, and listen and spell. Questions are mixed at random through the lesson, so the same ten words never feel like the same ten questions. <a href="/how-spelling-sticks/">Why four kinds rather than ten repetitions</a>.</p>
+      <h2 id="ways-title">Four ways to meet the same word.</h2>
+      <p class="lead">Questions are mixed through each lesson, so the same ten words never feel like the same ten questions. Children see a streak, XP and badges; grown ups see days practised and words mastered.</p>
     </div>
-    <div class="act">
-      <div class="card">
-        <div class="phone sm"><img src="assets/unjumble.webp" width="560" height="1211" alt="An Unjumble question with shuffled letter tiles and empty slots." loading="lazy"></div>
+    <div class="ways-grid">
+      <div class="way">
+        <img src="/assets/unjumble.webp" width="560" height="1211" alt="An Unjumble question with shuffled letter tiles and empty slots." loading="lazy" decoding="async">
         <h3>Unjumble</h3>
         <p>The letters are all there, in the wrong order. Good for noticing how a word is built.</p>
       </div>
-      <div class="card">
-        <div class="phone sm"><img src="assets/missing.webp" width="560" height="1211" alt="A Fill in the missing letters question, with part of the word shown and gaps to complete." loading="lazy"></div>
+      <div class="way">
+        <img src="/assets/missing.webp" width="560" height="1211" alt="A Fill in the missing letters question, with part of the word shown and gaps to complete." loading="lazy" decoding="async">
         <h3>Missing letters</h3>
         <p>Most of the word is shown. The gaps fall on the parts that are easy to get wrong.</p>
       </div>
-      <div class="card">
-        <div class="phone sm"><img src="assets/lookcover.webp" width="560" height="1211" alt="A Look, cover, write, check question showing the word energy in large letters before it is covered." loading="lazy"></div>
+      <div class="way">
+        <img src="/assets/lookcover.webp" width="560" height="1211" alt="A Look, cover, write, check question showing the word energy in large letters before it is covered." loading="lazy" decoding="async">
         <h3>Look, cover, write, check</h3>
         <p>The classroom method, on screen. Look at the word, cover it, build it from memory, check.</p>
       </div>
-      <div class="card">
-        <div class="phone sm"><img src="assets/listen.webp" width="560" height="1211" alt="A Listen and spell question with no letters shown, only the tiles to build the word." loading="lazy"></div>
+      <div class="way">
+        <img src="/assets/listen.webp" width="560" height="1211" alt="A Listen and spell question with no letters shown, only the tiles to build the word." loading="lazy" decoding="async">
         <h3>Listen and spell</h3>
         <p>Nothing on screen but the tiles. This is the one that decides whether a word is mastered.</p>
+      </div>
+    </div>
+    <p class="more-link"><a href="/look-cover-write-check/">How to do look, cover, write, check at home</a> · <a href="/how-spelling-sticks/">Why four ways rather than ten repetitions</a></p>
+  </div>
+</section>
+
+<!-- TRY ONE WORD. A self contained demonstration: nothing is saved or sent. -->
+<section class="demo" id="try" aria-labelledby="try-title">
+  <div class="wrap demo-grid">
+    <div>
+      <p class="eyebrow">Try a sample activity</p>
+      <h2 id="try-title">Try one word.</h2>
+      <p class="lead" style="margin-top:18px">This is a simplified version of one way to practise in Spelling Nest: build the word from letter tiles. In the app, the word is read aloud and your child's own school list is used.</p>
+    </div>
+    <div class="demo-card" id="demo" data-word="garden">
+      <span class="demo-label">Demonstration</span>
+      <p class="demo-instruction" id="demo-instruction">Build the word <span id="demo-prompt-word">garden</span> by choosing the letters in order.</p>
+      <div class="demo-tools">
+        <button type="button" class="btn btn-line" id="demo-hear" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/></svg>
+          Hear it
+        </button>
+        <button type="button" class="btn btn-line" id="demo-cover" aria-pressed="false">Cover the word</button>
+      </div>
+      <p class="sr" id="slots-label">Your answer so far</p>
+      <div class="slots" id="demo-slots" role="group" aria-labelledby="slots-label"></div>
+      <p class="sr" id="tiles-label">Letter tiles</p>
+      <div class="tiles" id="demo-tiles" role="group" aria-labelledby="tiles-label"></div>
+      <div class="demo-actions">
+        <button type="button" class="btn btn-primary" id="demo-check">Check</button>
+        <button type="button" class="btn btn-line" id="demo-clear">Clear</button>
+      </div>
+      <p class="feedback" id="demo-feedback" role="status" aria-live="polite"></p>
+      <p class="demo-note">Nothing you do here is saved or sent anywhere, and it does not measure progress.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER STORY. Facts taken from the About page. -->
+<section id="story" aria-labelledby="story-title">
+  <div class="wrap founder-grid">
+    <div class="founder-photo">
+      <img src="/assets/stuart.webp" width="440" height="440" alt="Stuart Coussins, who makes Spelling Nest." loading="lazy" decoding="async">
+    </div>
+    <div class="founder-copy">
+      <p class="eyebrow">Our story</p>
+      <h2 id="story-title">It started at our kitchen table.</h2>
+      <p>There is one child in this house who would do almost anything rather than sit down and write his spellings out three times. The list still came home every Monday, and the test still happened every Friday.</p>
+      <p>Spelling Nest started as a way to get the practice done without the standoff, on the same method his school uses. It went paid on 20 September 2026, after a beta with other families.</p>
+      <p>One person builds it, answers the emails and writes everything on this site. There are no adverts and no advertising trackers; the only income is the subscription.</p>
+      <p class="founder-sign">Stuart Coussins, a parent and a qualified teacher</p>
+      <p class="founder-links"><a href="/about/">Who makes Spelling Nest</a> · <a href="mailto:info@spellingnest.co.uk">info@spellingnest.co.uk</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOR GROWN UPS -->
+<section class="trust" id="grownups" aria-labelledby="grownups-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">For grown ups</p>
+      <h2 id="grownups-title">Quiet, private and yours to delete.</h2>
+      <p class="lead">Spelling Nest is run by one parent in the United Kingdom, not an advertising business. Everything below is set out in full in the <a href="/privacy.html">privacy notice</a>.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.6 3.2 7.9 7.5 9 4.3-1.1 7.5-4.4 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+        <h3>No adverts</h3>
+        <p>Nothing is sold to your child inside a lesson.</p>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+        <h3>PIN on the settings</h3>
+        <p>Word lists and settings sit behind a four digit grown up PIN.</p>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg>
+        <h3>Data kept in London</h3>
+        <p>Family data is stored in our database provider's London region.</p>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9.5 7V4.5h5V7M4.5 7h15"/></svg>
+        <h3>Delete it yourself</h3>
+        <p>One button in Grown ups removes all of your family's data.</p>
+      </div>
+    </div>
+    <div class="collect">
+      <div>
+        <h3>What we do not collect</h3>
+        <p>No children's full names, dates of birth, photos, location or contact details. No adverts and no advertising trackers. One analytics service, only if you agree, and never given your child's words or name. Words are read aloud by your own device's built in voice, so what your child hears never leaves the device.</p>
+      </div>
+      <div>
+        <h3>What we do collect</h3>
+        <p>Your email address for signing in, your child's first name or nickname and school year, the word lists you add, and lesson results shown as XP, streaks and mastered words. We also count anonymous usage events so we can see which parts of the app are used. <a href="/privacy.html">Read the privacy notice</a>.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- WHAT IT COSTS -->
-<section id="price">
+<!-- PARENT QUOTES. Real comments from families using Spelling Nest, published with their agreement. Wording unchanged. No photographs are placed beside them. -->
+<section id="quotes" aria-labelledby="quotes-title">
   <div class="wrap">
-    <div class="head center">
-      <p class="eyebrow">What it costs</p>
-      <div class="goldrule"></div>
-      <h2>Fourteen days free, then less than a coffee a month.</h2>
-      <p class="lead">One price for your whole family, however many children you add. Your card is taken when you start so that practice carries on without interruption, and nothing is charged for fourteen days. Cancel before then and you pay nothing at all.</p>
+    <div class="section-head">
+      <p class="eyebrow">From families using it</p>
+      <h2 id="quotes-title">What changed at the kitchen table.</h2>
+      <p class="lead">Comments from parents using Spelling Nest at home, published with their agreement.</p>
+    </div>
+    <div class="quotes-grid">
+      <figure class="quote">
+        <blockquote><p>My daughter was averaging around 5 out of 10 in her weekly spelling tests. Since we started using Spelling Nest, she's regularly getting 8 or more! She actually looks forward to practising now, and the ten minute games fit perfectly into our evening routine. No more battles over spellings!</p></blockquote>
+        <figcaption>Parent of a child in Year 2</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote><p>Spelling practice used to be a real struggle in our house. Now my son asks to play his spelling game! I love that I can just add the words from his school list and Spelling Nest turns them into something he genuinely enjoys. It takes minutes to set up and keeps him engaged without me having to constantly remind him.</p></blockquote>
+        <figcaption>Parent of a child in Year 3</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote><p>With work, clubs and everything else, finding time for spelling practice was always difficult. Spelling Nest has made it so much easier. We just pop in the week's spellings and spend ten minutes practising each day. I particularly like that it uses the familiar look, cover, write, check method, so we're reinforcing what they're learning at school.</p></blockquote>
+        <figcaption>Parent of children in Year 1 and Year 4</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote><p>The school run has become our spelling practice time! My daughter can play her spelling games in the car on the way to school, and it's such an easy way to fit learning into our busy mornings. No worksheets, no fuss, just ten minutes of practice before the school day even starts. She loves it!</p></blockquote>
+        <figcaption>Parent of a child in Year 2</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote><p>My son absolutely loves collecting XP points and earning new badges! It's made spelling practice feel more like a game than homework. He's always keen to have another go and beat his previous score. It's lovely seeing him so motivated to practise his spellings without being asked!</p></blockquote>
+        <figcaption>Parent of a child in Year 3</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="price" aria-labelledby="price-title">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">Pricing</p>
+      <h2 id="price-title">Fourteen days free, then one price for the whole family.</h2>
+      <p class="lead">However many children you add, the price stays the same.</p>
     </div>
     <div class="plans">
       <div class="plan">
@@ -726,127 +822,21 @@ try{
         <p class="plan-flag">Best value</p>
         <h3>Yearly</h3>
         <p class="amount">£20<span> a year</span></p>
-        <p><span class="saving">Save £16</span></p>
+        <p class="saving">Save £16</p>
         <p class="small">That is twelve months for the price of about seven.</p>
       </div>
     </div>
-    <p class="lead center" style="margin-top:20px">Competing spelling apps charge per child; this one price covers all of them.</p>
-    <div class="reassure" style="justify-content:center;margin-top:24px">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Every child in your family</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No adverts, no tracking</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Nothing is ever deleted if you stop</span>
-    </div>
+    <p class="price-terms"><strong>How the trial works.</strong> Your card is taken when you start, and nothing is charged for fourteen days. We email you before the first payment is due. Cancel before day 14 and you pay nothing. If you cancel later, practice carries on to the end of the period you have paid for. See the <a href="/terms.html">terms of sale</a>.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="/app" data-cta="pricing">Start your free trial</a></div>
   </div>
 </section>
-
-<!-- PARENT QUOTES. Real comments from families using Spelling Nest, published with their agreement. -->
-<section id="quotes" style="background:var(--surface-2)">
-  <div class="wrap">
-    <div class="head center">
-      <p class="eyebrow">From families using it</p>
-      <div class="goldrule"></div>
-      <h2>What changed at the kitchen table.</h2>
-      <p class="lead">Comments from parents using Spelling Nest at home, published with their agreement.</p>
-    </div>
-    <div class="grid g3">
-      <figure class="card" style="margin:0">
-        <blockquote style="margin:0"><p>My daughter was averaging around 5 out of 10 in her weekly spelling tests. Since we started using Spelling Nest, she's regularly getting 8 or more! She actually looks forward to practising now, and the ten minute games fit perfectly into our evening routine. No more battles over spellings!</p></blockquote>
-        <figcaption class="small">Parent of a child in Year 2</figcaption>
-      </figure>
-      <figure class="card" style="margin:0">
-        <blockquote style="margin:0"><p>Spelling practice used to be a real struggle in our house. Now my son asks to play his spelling game! I love that I can just add the words from his school list and Spelling Nest turns them into something he genuinely enjoys. It takes minutes to set up and keeps him engaged without me having to constantly remind him.</p></blockquote>
-        <figcaption class="small">Parent of a child in Year 3</figcaption>
-      </figure>
-      <figure class="card" style="margin:0">
-        <blockquote style="margin:0"><p>With work, clubs and everything else, finding time for spelling practice was always difficult. Spelling Nest has made it so much easier. We just pop in the week's spellings and spend ten minutes practising each day. I particularly like that it uses the familiar look, cover, write, check method, so we're reinforcing what they're learning at school.</p></blockquote>
-        <figcaption class="small">Parent of children in Year 1 and Year 4</figcaption>
-      </figure>
-      <figure class="card" style="margin:0">
-        <blockquote style="margin:0"><p>The school run has become our spelling practice time! My daughter can play her spelling games in the car on the way to school, and it's such an easy way to fit learning into our busy mornings. No worksheets, no fuss, just ten minutes of practice before the school day even starts. She loves it!</p></blockquote>
-        <figcaption class="small">Parent of a child in Year 2</figcaption>
-      </figure>
-      <figure class="card" style="margin:0">
-        <blockquote style="margin:0"><p>My son absolutely loves collecting XP points and earning new badges! It's made spelling practice feel more like a game than homework. He's always keen to have another go and beat his previous score. It's lovely seeing him so motivated to practise his spellings without being asked!</p></blockquote>
-        <figcaption class="small">Parent of a child in Year 3</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- PROGRESS BAND -->
-<section class="band">
-  <div class="wrap showcase">
-    <div>
-      <p class="eyebrow">Progress and rewards</p>
-      <h2>Enough encouragement to keep going, not so much that it becomes the point.</h2>
-      <p class="lead" style="margin-top:14px">Children see a streak, XP and badges. Grown ups see days practised, words mastered and the last eight lessons with stars and scores. The dots next to each word show how many of the three mastery days that word has reached.</p>
-      <div class="cta-row"><a class="btn pink" href="/app">Open Spelling Nest</a></div>
-    </div>
-    <div class="pair">
-      <div class="phone sm"><img src="assets/progress.webp" width="560" height="1211" alt="The Progress screen showing a five day streak, total XP, words mastered, lessons completed and words still being worked on." loading="lazy"></div>
-      <div class="phone sm"><img src="assets/badges.webp" width="560" height="1211" alt="The Badges screen showing eight of ten badges collected, including first lesson, perfect lesson and streak badges." loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<!-- FOR GROWN UPS -->
-<section id="grownups">
-  <div class="wrap">
-    <div class="head center">
-      <p class="eyebrow">For grown ups</p>
-      <h2>Safe, quiet and yours to delete.</h2>
-      <p class="lead">Spelling Nest is run by one parent in the United Kingdom, not an advertising business. Everything below is set out in full in the privacy notice.</p>
-    </div>
-    <div class="pills">
-      <div class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.6 3.2 7.9 7.5 9 4.3-1.1 7.5-4.4 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
-        <b>No adverts, ever</b>
-        <span>Nothing is sold to your child inside a lesson.</span>
-      </div>
-      <div class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
-        <b>PIN on the settings</b>
-        <span>Word lists and settings sit behind a four digit grown up PIN.</span>
-      </div>
-      <div class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg>
-        <b>Data kept in London</b>
-        <span>Family data is stored in our database provider's London region.</span>
-      </div>
-      <div class="pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9.5 7V4.5h5V7M4.5 7h15"/></svg>
-        <b>Delete it yourself</b>
-        <span>One button in Grown ups removes all of your family's data.</span>
-      </div>
-    </div>
-    <div class="grid g2" style="margin-top:22px">
-      <div class="card">
-        <h3>What we do not collect</h3>
-        <p>No children's full names, dates of birth, photos, location or contact details. No adverts and no advertising trackers. One analytics service, only if you agree, and never given your child's words or name. Words are read aloud by your own device's built in voice, so what your child hears never leaves the device.</p>
-      </div>
-      <div class="card">
-        <h3>What we do collect</h3>
-        <p>Your email address for the sign in link, your child's first name or nickname and school year, the word lists you add, and lesson results shown as XP, streaks and mastered words. We also count anonymous usage events so we can see which parts of the app are used. <a href="privacy.html">Read the privacy notice</a>.</p>
-      </div>
-    </div>
-  </div>
-
-    <div class="founder" style="max-width:720px;margin:34px auto 0;padding:26px 22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
-      <img src="/assets/stuart.webp" width="110" height="110" alt="Stuart Coussins, who makes Spelling Nest" style="border-radius:50%;flex:0 0 auto;object-fit:cover" loading="lazy" decoding="async">
-      <div style="flex:1 1 260px">
-        <b>Made by Stuart Coussins, a parent and a qualified teacher</b>
-        <p style="margin:8px 0 0">It started with one child in this house who would do almost anything rather than sit down and write his spellings out three times. One person builds it, answers the emails and writes everything on this site.</p>
-        <p class="small" style="margin:12px 0 0"><a href="/about/">Who makes Spelling Nest</a> · <a href="/faq/">Questions parents ask</a> · <a href="https://www.instagram.com/spellingnest/" rel="me">Instagram</a> · <a href="https://www.facebook.com/spellingnest" rel="me">Facebook</a> · <a href="mailto:info@spellingnest.co.uk">info@spellingnest.co.uk</a></p>
-      </div>
-    </div>
-  </section>
 
 <!-- FAQ -->
-<section id="faq" style="background:var(--surface-2)">
+<section id="faq" aria-labelledby="faq-title">
   <div class="wrap">
-    <div class="head center">
+    <div class="section-head center">
       <p class="eyebrow">Questions</p>
-      <h2>The things parents ask first.</h2>
+      <h2 id="faq-title">The things parents ask first.</h2>
     </div>
     <div class="faq">
       <details>
@@ -862,10 +852,6 @@ try{
         <p>One lesson a day is plenty. A lesson is six to twelve questions and usually takes under ten minutes. Practice counts towards the streak on any day a lesson is finished.</p>
       </details>
       <details>
-        <summary>How do this week's words get in?</summary>
-        <p>A grown up types or pastes them into the Grown ups area. The list is cleaned up automatically, so you can paste straight from a message or a photo caption without tidying it first.</p>
-      </details>
-      <details>
         <summary>Does it follow the national curriculum?</summary>
         <p>Spelling Nest does not set the words. It practises the list your child's school sends home, so it matches whatever they are being taught that week. Every new profile starts with one example list so you can try it before your next list arrives.</p>
       </details>
@@ -874,26 +860,9 @@ try{
         <p>Yes. Each child gets their own profile, their own word lists and their own progress, badges and streak, all under one grown up sign in.</p>
       </details>
       <details>
-        <summary>Does my child need to type?</summary>
-        <p>No. Every answer is given by tapping letter tiles. Spelling Nest never opens a keyboard for an answer, so spelling is tested rather than typing.</p>
-      </details>
-      <details>
-        <summary>What happens when my child gets stuck?</summary>
-        <p>On a Listen and spell question, Kit the owl steps in without being asked: first a slow replay with each letter group lighting up, then the first letter, then the number of letters and where the tricky part sits. Words that were helped still count for XP, but not towards mastery.</p>
-      </details>
-      <details>
-        <summary>Does it work offline?</summary>
-        <p>No. Spelling Nest needs an internet connection so that progress is saved to your account and is there on every device your family uses.</p>
-      </details>
-      <details>
-        <summary>How do I sign in?</summary>
-        <p>With your email address. We send you a link that signs you in, so there is no password to remember or reset. Your child never needs an email address of their own.</p>
-      </details>
-      <details>
         <summary>What does it cost?</summary>
         <p>Fourteen days free, then £3 a month or £20 for the year, which saves you £16. That covers every child in your family, not one child each.</p>
-        <p>Your card details are taken when you start, and nothing is charged for fourteen days. We email you before the first payment is due. Cancel at any point in those fourteen days and you pay nothing.</p>
-        <p>If you cancel later, practice carries on to the end of the period you have paid for. After that your word lists and progress stay exactly where they are and the lessons stop. Nothing is ever deleted.</p>
+        <p>If you cancel after the trial, practice carries on to the end of the period you have paid for. After that your word lists and progress stay exactly where they are and the lessons stop. Nothing is ever deleted.</p>
       </details>
       <details>
         <summary>How do I delete our data?</summary>
@@ -901,29 +870,26 @@ try{
         <p>The one thing kept is the record of a payment, with your name no longer attached to it, because tax law requires us to hold it.</p>
       </details>
     </div>
+    <p class="faq-more"><a href="/faq/">See all questions parents ask</a></p>
   </div>
 </section>
 
-<!-- FINAL CTA -->
-<section class="final">
+<!-- FINAL -->
+<section class="final" aria-labelledby="final-title">
+  <div class="final-media" aria-hidden="true">
+    <picture>
+      <source type="image/avif" srcset="/assets/home/story_shared_moment-800.avif 800w, /assets/home/story_shared_moment.avif 1200w" sizes="100vw">
+      <img src="/assets/home/story_shared_moment.webp" width="1200" height="797" alt="" loading="lazy" decoding="async">
+    </picture>
+  </div>
   <div class="wrap">
-    <h2>Give Friday morning a calmer feel.</h2>
+    <h2 id="final-title">Make room for a little practice.</h2>
     <p class="lead">Add this week's list, hand over the tablet, and see what has stuck before the test rather than after it.</p>
-    <div class="cta-row"><a class="btn pink" href="/app">Open Spelling Nest</a></div>
-    <div class="reassure">
-      <span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-        14 day free trial
-      </span>
-      <span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-        Sign in by email link
-      </span>
-      <span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-        Phone, tablet or laptop
-      </span>
+    <div class="cta-row">
+      <a class="btn btn-coral" href="/app" data-cta="final">Start your free trial</a>
+      <a class="btn btn-light" href="#try">Try one word first</a>
     </div>
+    <p class="terms">14 days free, card taken at sign up. £3 a month or £20 a year for the whole family after that.</p>
   </div>
 </section>
 
@@ -933,7 +899,7 @@ try{
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="/" style="margin-bottom:12px">
+        <a class="brand" href="/" style="margin-bottom:14px">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <path d="M26 40 22 14l22 16zM94 40l4-26-22 16z" fill="var(--owl-body)"/>
             <ellipse cx="60" cy="70" rx="40" ry="44" fill="var(--owl-body)"/>
@@ -947,7 +913,7 @@ try{
         <p>Weekly school spellings, practised in ten minutes a day. Made in the United Kingdom by a parent who got tired of Thursday night cramming.</p>
       </div>
       <div>
-        <h4>Spelling Nest</h4>
+        <h2 class="foot-h">Spelling Nest</h2>
         <ul>
           <li><a href="/app">Open the app</a></li>
           <li><a href="#how">How it works</a></li>
@@ -960,20 +926,177 @@ try{
         </ul>
       </div>
       <div>
-        <h4>Get in touch</h4>
+        <h2 class="foot-h">Get in touch</h2>
         <ul>
           <li><a href="mailto:info@spellingnest.co.uk">info@spellingnest.co.uk</a></li>
           <li><a href="https://www.instagram.com/spellingnest/" rel="me">Instagram</a></li>
           <li><a href="https://www.facebook.com/spellingnest" rel="me">Facebook</a></li>
-          <li><a href="privacy.html">Privacy notice</a></li>
-          <li><a href="terms.html">Terms of sale</a></li>
+          <li><a href="/privacy.html">Privacy notice</a></li>
+          <li><a href="/terms.html">Terms of sale</a></li>
         </ul>
       </div>
     </div>
-    <p class="legal">© 2026 Spelling Nest. Made in the United Kingdom. Kit the owl is an original character drawn for this app.</p>
+    <div class="legal">
+      <p>© 2026 Spelling Nest. Made in the United Kingdom. Kit the owl is an original character drawn for this app.</p>
+      <p>The family photographs on this page are AI generated and show fictional people, not customers. App screens show the actual app.</p>
+    </div>
   </div>
 </footer>
 
+<script>
+/* Mobile menu: a disclosure button. Closes on Escape and after a link is chosen. */
+(function(){
+  var btn=document.querySelector('.menu-toggle'), nav=document.getElementById('primary-nav');
+  if(!btn||!nav)return;
+  function set(open){btn.setAttribute('aria-expanded',open?'true':'false');nav.classList.toggle('open',open);btn.querySelector('span').textContent=open?'Close':'Menu'}
+  btn.addEventListener('click',function(){set(btn.getAttribute('aria-expanded')!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&btn.getAttribute('aria-expanded')==='true'){set(false);btn.focus()}});
+  window.matchMedia('(min-width:1001px)').addEventListener('change',function(m){if(m.matches)set(false)});
+})();
+</script>
+<script>
+/* Optional hero film. The poster is the dependable state. The video source is attached only
+   after the page has loaded, on wide screens, when the visitor has not asked for reduced motion
+   and has not asked to save data. It pauses when out of view or when the tab is hidden. */
+(function(){
+  var SRC=document.getElementById('hero-media')&&document.getElementById('hero-media').getAttribute('data-film');
+  if(!SRC)return;
+  var wide=window.matchMedia('(min-width:821px)'), calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var conn=navigator.connection||{};
+  if(!wide.matches||calm.matches||conn.saveData)return;
+  window.addEventListener('load',function(){
+    var host=document.getElementById('hero-media'), toggle=document.getElementById('motion-toggle');
+    var v=document.createElement('video');
+    v.muted=true; v.defaultMuted=true; v.playsInline=true; v.loop=false; v.preload='auto';
+    v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true'); v.setAttribute('tabindex','-1');
+    var webm=host.getAttribute('data-film-webm');
+    if(webm&&v.canPlayType('video/webm; codecs="vp9"')){v.src=webm}else{v.src=SRC}
+    host.insertBefore(v,host.firstChild.nextSibling);
+    var ended=false;
+    v.addEventListener('ended',function(){ended=true;userPaused=true;toggle.setAttribute('aria-pressed','true');toggle.querySelector('span').textContent='Play film again'});
+    var userPaused=false, visible=true;
+    function play(){ if(userPaused||!visible||document.hidden)return; var p=v.play(); if(p&&p.catch)p.catch(function(){v.remove();toggle.classList.remove('show')}); }
+    v.addEventListener('canplay',function(){v.classList.add('ready');toggle.classList.add('show')},{once:true});
+    v.addEventListener('error',function(){v.remove();toggle.classList.remove('show')});
+    toggle.addEventListener('click',function(){
+      if(ended){ended=false;v.currentTime=0}
+      userPaused=!userPaused; toggle.setAttribute('aria-pressed',userPaused?'true':'false');
+      toggle.querySelector('span').textContent=userPaused?'Play film':'Pause film';
+      if(userPaused)v.pause(); else play();
+    });
+    document.addEventListener('visibilitychange',function(){document.hidden?v.pause():play()});
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;visible?play():v.pause()}).observe(host)}
+    calm.addEventListener('change',function(m){if(m.matches){userPaused=true;v.pause();toggle.setAttribute('aria-pressed','true');toggle.querySelector('span').textContent='Play film'}});
+    play();
+  });
+})();
+</script>
+<script>
+/* Short story clips (five seconds, silent, play once). Same rules as the hero film: wide screens only,
+   not with reduced motion or data saving, attached only when the photograph scrolls into view. */
+(function(){
+  var els=document.querySelectorAll('.photo[data-clip]'); if(!els.length||!('IntersectionObserver' in window))return;
+  if(!window.matchMedia('(min-width:821px)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection||{}).saveData)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return; io.unobserve(e.target);
+    var v=document.createElement('video'); v.muted=true; v.playsInline=true; v.preload='auto';
+    v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true'); v.setAttribute('tabindex','-1');
+    v.src=e.target.getAttribute('data-clip'); e.target.appendChild(v);
+    v.addEventListener('canplay',function(){v.classList.add('ready');var p=v.play();if(p&&p.catch)p.catch(function(){v.remove()})},{once:true});
+    v.addEventListener('error',function(){v.remove()});
+  })},{threshold:.6});
+  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<script>
+/* Try one word. Self contained: no network calls, nothing stored, no XP and no progress. */
+(function(){
+  var root=document.getElementById('demo'); if(!root)return;
+  var WORD=(root.getAttribute('data-word')||'garden').toLowerCase();
+  var slotsEl=document.getElementById('demo-slots'), tilesEl=document.getElementById('demo-tiles');
+  var fb=document.getElementById('demo-feedback'), hear=document.getElementById('demo-hear'), cover=document.getElementById('demo-cover');
+  var promptWord=document.getElementById('demo-prompt-word');
+  var answer=[], tiles=[], started=false, done=false;
+  function track(n){try{window.__SN_HC__&&window.__SN_HC__.trackEvent(n,{placement:'homepage_demo'})}catch(e){}}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+    if(a.map(function(t){return t.ch}).join('')===WORD&&a.length>1){var t=a[0];a[0]=a[1];a[1]=t} return a}
+  function build(){
+    tiles=shuffle(WORD.split('').map(function(ch,i){return{ch:ch,id:i,used:false}}));
+    answer=[]; done=false; render(); say('','');
+  }
+  function say(text,kind){
+    fb.className='feedback'+(kind?' '+kind:'');
+    var icon=kind==='good'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>':
+             kind==='try'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.1"/></svg>':'';
+    fb.innerHTML=icon+'<span></span>'; fb.querySelector('span').textContent=text;
+  }
+  function render(){
+    slotsEl.innerHTML='';
+    for(var i=0;i<WORD.length;i++){
+      var s=document.createElement('button'); s.type='button'; s.className='slot';
+      var t=answer[i];
+      if(t){s.textContent=t.ch;s.classList.add('filled');s.setAttribute('aria-label','Letter '+(i+1)+', '+t.ch+'. Choose to remove it');
+        (function(idx){s.addEventListener('click',function(){removeAt(idx)})})(i);}
+      else{s.setAttribute('aria-label','Letter '+(i+1)+', empty');s.disabled=true}
+      if(done)s.disabled=true;
+      slotsEl.appendChild(s);
+    }
+    tilesEl.innerHTML='';
+    tiles.forEach(function(t){
+      var b=document.createElement('button'); b.type='button'; b.className='tile'; b.textContent=t.ch;
+      b.setAttribute('aria-label','Letter '+t.ch);
+      if(t.used||done){b.setAttribute('aria-disabled','true');b.tabIndex=-1}
+      b.addEventListener('click',function(){ if(t.used||done)return; add(t) });
+      tilesEl.appendChild(b);
+    });
+  }
+  function add(t){
+    if(answer.length>=WORD.length)return;
+    if(!started){started=true;track('demo_start')}
+    t.used=true; answer.push(t); say('',''); render();
+    var next=tilesEl.querySelector('.tile:not([aria-disabled="true"])');
+    if(next)next.focus(); else document.getElementById('demo-check').focus();
+  }
+  function removeAt(i){
+    var t=answer[i]; if(!t)return; t.used=false; answer.splice(i,1); say('',''); render();
+    var s=slotsEl.querySelectorAll('.slot')[Math.min(i,answer.length)]; (s&&!s.disabled?s:tilesEl.querySelector('.tile:not([aria-disabled="true"])')).focus();
+  }
+  document.getElementById('demo-clear').addEventListener('click',function(){build();var f=tilesEl.querySelector('.tile');f&&f.focus()});
+  document.getElementById('demo-check').addEventListener('click',function(){
+    if(done){build();return}
+    if(answer.length<WORD.length){say('Use all '+WORD.length+' letters, then check.','try');return}
+    var got=answer.map(function(t){return t.ch}).join('');
+    if(got===WORD){done=true;render();say('That spells '+WORD+'. Well done.','good');
+      this.textContent='Try again';track('demo_complete');}
+    else{var right=0;for(var i=0;i<WORD.length;i++)if(got[i]===WORD[i])right++;
+      say('Not quite: '+right+' of '+WORD.length+' letters are in the right place. Choose a letter in your answer to move it back, or clear and start again.','try');}
+  });
+  // Hear it: uses the device's own voice, as the app does, and only after the visitor asks.
+  if('speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined'){
+    hear.hidden=false;
+    hear.addEventListener('click',function(){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(WORD);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(e){}});
+  }
+  // Visual practice: cover the word, as in look, cover, write, check.
+  cover.addEventListener('click',function(){
+    var on=cover.getAttribute('aria-pressed')!=='true';
+    cover.setAttribute('aria-pressed',on?'true':'false'); cover.textContent=on?'Show the word':'Cover the word';
+    promptWord.textContent=on?'the hidden word':WORD;
+  });
+  // Restore the Check label whenever the activity is rebuilt.
+  var origBuild=build; build=function(){origBuild();document.getElementById('demo-check').textContent='Check'};
+  build();
+})();
+</script>
+<script>
+/* Generic, consented measurement of the main action, with placement only. */
+(function(){
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-cta]'); if(!a)return;
+    try{window.__SN_HC__&&window.__SN_HC__.trackEvent('trial_cta_click',{placement:a.getAttribute('data-cta')})}catch(err){}
+  });
+})();
+</script>
 <script>
 // Sign in links created before the app moved point at the site root and carry the
 // session in the URL fragment. Pass anything like that straight through to the app.
